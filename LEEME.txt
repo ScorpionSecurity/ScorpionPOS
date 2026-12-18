@@ -1,0 +1,90 @@
+SCORPION POS
+Punto de venta para tienda
+Versión 1.0 · Desarrollado por Scorpion Security (San Juan del Río, Qro.)
+======================================================================
+
+REQUISITOS
+  - Java JDK 17 o superior
+  - Apache NetBeans (proyecto Java con Ant)
+  - MySQL Server 8.0 o superior (y opcionalmente MySQL Workbench)
+
+INSTALACIÓN EN 4 PASOS
+  1. Base de datos: importe database/scorpion_pos.sql
+       Terminal:   mysql -u root -p < database/scorpion_pos.sql
+       (sin contraseña de MySQL:  mysql -u root < database/scorpion_pos.sql)
+       Workbench:  File > Open SQL Script > ejecutar todo (icono del rayo)
+     Esto crea la base scorpion_pos con datos de ejemplo.
+     ATENCIÓN: si la base ya existe, la reemplaza.
+
+  2. Conexión: abra db.properties (carpeta principal del proyecto) y escriba
+     la contraseña de su MySQL después de db.password= (déjelo vacío si no tiene).
+
+  3. Abra el proyecto en NetBeans: File > Open Project > carpeta ScorpionPOS.
+
+  4. Ejecute con F6 (Run). Usuarios iniciales:
+       admin       / admin123       (Administrador)
+       cajero      / cajero123      (Cajero)
+     Cambie las contraseñas en "Mi perfil" al entrar por primera vez.
+
+FUNCIONES
+  - Vender: código de barras o búsqueda por nombre (F2), cantidades, +1/-1,
+    cliente, cobro en efectivo con cambio, tarjeta o transferencia (F12).
+  - Ticket con logotipo, datos del negocio, IVA desglosado opcional e importe
+    con letra; reimpresión y cancelación de ventas (regresa la existencia).
+  - Productos con código de barras, categoría, costo, precio, ganancia,
+    existencia y stock mínimo (en rojo los que hay que surtir).
+  - Categorías, proveedores y clientes (con RFC).
+  - Entradas de mercancía: aumentan existencias y actualizan el costo.
+  - Corte de caja por forma de pago con fondo inicial y efectivo esperado.
+  - Reportes: ventas, productos más vendidos, stock bajo, entradas y ventas
+    por cajero; exportación a CSV (Excel).
+  - Usuarios con roles, contraseñas cifradas y configuración del negocio.
+
+PERMISOS
+  Administrador: todo el sistema.
+  Cajero: Vender, Productos (solo consulta), Clientes, Corte de caja y Mi perfil.
+
+EDITAR LAS PANTALLAS SIN CÓDIGO
+  Todas las pantallas están en el paquete Views y se editan con el diseñador
+  visual de NetBeans: abra el archivo (por ejemplo Views/SalesPanel.java) y
+  elija la pestaña "Design". Puede mover, redimensionar, cambiar textos,
+  colores y fuentes arrastrando y usando la ventana Properties.
+    - LoginView .......... pantalla de ingreso
+    - MainView ........... menú lateral y encabezado
+    - *Panel ............. cada módulo del menú
+  Conserve los nombres de variable de los controles (por ejemplo
+  txt_sale_code, btn_sale_charge): la lógica los usa por nombre.
+
+PERSONALIZAR LA MARCA
+  - Nombre, dirección, teléfono, RFC, mensaje y ancho del ticket:
+    menú Configuración (se guardan en la base de datos).
+  - Nombre del sistema y colores: Models/AppInfo.java
+  - Logotipos e iconos: carpeta src/Images (logo_menu.png, logo_login.png,
+    logo_ticket.png en blanco y negro para impresora térmica, app_icon_*.png).
+
+TICKETS E IMPRESIÓN
+  Al cobrar aparece la vista previa del ticket. "Imprimir" abre el diálogo de
+  Windows: elija su impresora de tickets (58 u 80 mm) o "Microsoft Print to
+  PDF" para guardarlo como PDF. Los tickets se reimprimen desde Reportes con
+  doble clic.
+
+ENTREGAR A UN CLIENTE (EJECUTABLE)
+  En NetBeans: Clean and Build (Shift+F11). Se crea la carpeta dist con
+  ScorpionPOS.jar y la carpeta lib. Copie dist completa a la computadora del
+  cliente junto con db.properties y ejecute:  java -jar ScorpionPOS.jar
+  (o doble clic en el .jar si Java está asociado).
+
+RESPALDOS
+  MySQL Workbench > Server > Data Export > scorpion_pos > Export to Self-Contained File.
+
+ESTRUCTURA DEL CÓDIGO
+  Models ....... acceso a datos (consultas parametrizadas, transacciones)
+  Controllers .. lógica de cada pantalla
+  Views ........ pantallas (.form editables en NetBeans)
+  Utils ........ tema visual, validaciones, fechas, dinero, configuración
+  Main.App ..... punto de entrada
+
+NOTA DE LICENCIAS
+  El driver lib/mysql-connector-j-9.0.0.jar es de Oracle (GPLv2 con excepción
+  FOSS). Revise sus términos si distribuye el sistema comercialmente o pida
+  al cliente descargarlo de dev.mysql.com.
